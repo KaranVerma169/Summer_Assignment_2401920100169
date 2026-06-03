@@ -1,0 +1,12 @@
+class Solution {
+public:
+    int maxArea(vector<int>& h) {
+        int m=0,l=0,r=h.size()-1;
+        while(l<r){
+            int w=r-l;
+            m=max(m,w*min(h[l],h[r]));
+            if(h[l]<h[r])l++;else r--;
+        }
+        return m;
+    }
+};
